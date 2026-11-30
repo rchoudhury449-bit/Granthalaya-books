@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granthalaya Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a quiet, rich reading room at night
+   IDEA an old wooden library: books stand on real shelves, you pull one out to look at it
+   PICTURE a slowly turning 3D ring of book covers under a lamp, then 3D books on wooden shelves
+   COLOUR deep library green ground, walnut shelves, brass for prices and buttons, paper white text
+   TYPE DM Serif Display for titles + Manrope for text
+   LAYOUT title across the top, wide 3D stage beneath; phone: title, ring, buttons, shelves */
+:root{color-scheme:dark;--bg:#0e1f1a;--bg2:#13291f;--ink:#f3ead8;--mute:#b9b09d;--wood:#6b3e22;--wood2:#3b2012;--brass:#d9b25e;--line:rgba(243,234,216,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,31,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:"DM Serif Display",serif;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+nav .links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);font-weight:600}
+nav .links a:hover{color:var(--ink);background:var(--line)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+header,section,footer{position:relative;z-index:1}
+.hero{background:linear-gradient(rgba(14,31,26,.82),rgba(14,31,26,.25) 38%,rgba(14,31,26,.1) 70%,rgba(14,31,26,.9));overflow:hidden;min-height:min(100svh,980px)}
+.hero p,.figs span{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#library{background:linear-gradient(rgba(14,31,26,.9),rgba(14,31,26,.8))}
+.hero h1{font-size:clamp(36px,5.4vw,64px);max-width:15ch}
+.hero p{color:var(--mute);max-width:56ch;font-size:17px;margin:14px 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.figs{display:flex;gap:28px}
+.figs b{display:block;font-family:"DM Serif Display",serif;font-size:40px;font-weight:400;color:var(--brass);line-height:1}
+.figs span{color:var(--mute);font-size:14px}
+.stage{height:clamp(300px,42vw,440px);perspective:1300px;margin-top:10px;position:relative;cursor:grab}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,-8deg));transition:transform .3s}
+.ring{position:absolute;left:50%;top:44%;transform-style:preserve-3d;animation:spin 40s linear infinite}
+.stage:hover .ring{animation-play-state:paused}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+.ring .item{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);transform-style:preserve-3d;cursor:pointer}
+.floor{position:absolute;left:10%;right:10%;bottom:6%;height:60px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font:800 15px Manrope,sans-serif;text-decoration:none;border:1px solid var(--brass);background:var(--brass);color:#1d140a;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible,.slot:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.book{--w:118px;--h:170px;--d:22px;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.face{position:absolute;inset:0;border-radius:2px 5px 5px 2px}
+.front{padding:14px 12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.45),inset -1px 0 0 rgba(255,255,255,.15)}
+.front:before{content:"";position:absolute;inset:8px 8px 8px 12px;border:1px solid rgba(243,234,216,.35);border-radius:2px;pointer-events:none}
+.front .cat{font-size:11px;opacity:.8}
+.front h4{font-family:"DM Serif Display",serif;font-weight:400;font-size:17px;line-height:1.1;margin:8px 0 0;text-wrap:balance}
+.front .au{margin-top:auto;font-size:11px;opacity:.85}
+.tag{position:absolute;right:-6px;top:12px;background:var(--brass);color:#1d140a;font-weight:800;font-size:12px;padding:3px 9px;border-radius:4px 0 0 4px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4);transform:translateZ(1px)}
+.tag.free{background:#7fd1a8}
+.new{position:absolute;left:12px;bottom:34px;font-size:11px;font-weight:800;background:#f3ead8;color:#1d140a;padding:1px 7px;border-radius:3px}
+.spine{width:var(--d);left:0;transform-origin:left;transform:rotateY(90deg);display:grid;place-items:center;filter:brightness(.7)}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;max-height:90%;color:#f3ead8}
+.pages{width:var(--d);left:auto;right:0;transform-origin:right;transform:rotateY(-90deg);background:repeating-linear-gradient(90deg,#efe5cf 0 2px,#d8ccb1 2px 3px)}
+.back{transform:translateZ(calc(var(--d)*-1));filter:brightness(.55)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0 8px}
+.tools input,.tools select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Manrope,sans-serif;padding:0 14px}
+.tools input{flex:1 1 240px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.case{border-radius:14px;padding:18px 18px 0;background:linear-gradient(90deg,var(--wood2),#4a2816 8%,#4a2816 92%,var(--wood2));box-shadow:inset 0 0 0 10px var(--wood),inset 0 20px 40px rgba(0,0,0,.6)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-auto-rows:268px;background:repeating-linear-gradient(to bottom,transparent 0 238px,#8a5530 238px 242px,var(--wood) 242px 262px,#24120a 262px 268px);border-radius:6px}
+.slot{perspective:900px;display:grid;place-items:end center;padding-bottom:30px;cursor:pointer;border-radius:8px}
+.slot .book{transform:rotateY(32deg)}
+.slot:hover .book,.slot:focus-visible .book{transform:rotateY(0) translateZ(40px) translateY(-10px)}
+.empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--mute);padding:40px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.step{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg2)}
+.step svg{width:44px;height:44px;margin-bottom:10px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0;color:var(--mute)}
+h2{font-size:clamp(32px,4vw,44px)}
+.sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
+footer{border-top:1px solid var(--line);background:#0a1713}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{margin:6px 0;color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(5,12,10,.78);backdrop-filter:blur(6px)}
+.modal.on{display:grid}
+.sheet{width:min(820px,100%);max-height:calc(100% - 20px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;padding:28px;position:relative}
+.sheet .show{perspective:900px;display:grid;place-items:center;min-height:280px}
+.sheet .book{--w:170px;--h:244px;--d:30px;animation:turn 9s ease-in-out infinite}
+.sheet .book h4{font-size:24px}
+@keyframes turn{0%,100%{transform:rotateY(-22deg)}50%{transform:rotateY(22deg)}}
+.sheet h3{font-size:34px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.meta span{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13px;color:var(--mute)}
+.price{font-family:"DM Serif Display",serif;font-size:40px;color:var(--brass);white-space:nowrap}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:minmax(0,1fr);padding:22px}.sheet .show{min-height:260px}}
+@media(max-width:600px){nav .links{width:100%;margin-left:0}.figs b{font-size:32px}.shelf{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.slot .book{--w:96px;--h:140px;--d:18px}.front h4{font-size:14px}.case{padding:12px 10px 0}}
+@media(prefers-reduced-motion:reduce){.ring,.sheet .book{animation:none}.book,.tilt{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="6" height="22" rx="1" fill="#d9b25e"/><rect x="10" y="3" width="6" height="25" rx="1" fill="#7fd1a8"/><rect x="17" y="8" width="5" height="20" rx="1" fill="#f3ead8"/><rect x="21" y="7" width="6" height="21" rx="1" fill="#b8342d" transform="rotate(12 24 28)"/></svg>Granthalaya</a>
+  <div class="links"><a href="#library">Library</a><a href="#library" data-go="free">Free books</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>A library you can carry in your phone</h1>
+      <p>Hindi, English and Assamese books. Some free, some paid. Pick a book from the shelf, pay by UPI, and download it right away. New books every week.</p>
+    </div>
+    <div class="figs"><div><b id="nAll">0</b><span>books</span></div><div><b id="nFree">0</b><span>free</span></div><div><b id="nNew">0</b><span>new this month</span></div></div>
+  </div>
+  <div class="stage" id="stage" aria-label="Featured books, turning"><div class="floor"></div><div class="tilt" id="tilt"><div class="ring" id="ring"></div></div></div>
+  <div class="cta"><a class="btn" href="#library">Browse the library</a><a class="btn ghost" href="#library" data-go="free">Free books</a></div>
+</div></header>
+
+<section class="band" id="library"><div class="wrap">
+  <h2>The shelves</h2>
+  <p class="sub">Tap a book to pull it off the shelf. Free books download straight away; paid books open a secure UPI payment page.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search by title, author or topic" aria-label="Search books">
+    <select id="sort" aria-label="Sort books"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Title A–Z</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count"></p>
+  <div class="case"><div class="shelf" id="shelf"></div></div>
+  <p class="note">Sample books shown.</p>
+</div></section>
+
+<section class="band" id="how" style="background:rgba(19,41,31,.92)"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="8" width="9" height="30" rx="1" fill="#d9b25e"/><rect x="17" y="4" width="9" height="34" rx="1" fill="#7fd1a8"/><rect x="28" y="10" width="9" height="28" rx="1" fill="#f3ead8"/><rect x="2" y="38" width="40" height="4" fill="#6b3e22"/></svg><h3>Pick a book</h3><p>Search or filter by free, paid, language or topic. Open a book to read what is inside.</p></div>
+    <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="3" width="24" height="38" rx="4" fill="none" stroke="#d9b25e" stroke-width="3"/><rect x="15" y="12" width="14" height="14" fill="#f3ead8"/><rect x="17" y="14" width="4" height="4" fill="#0e1f1a"/><rect x="23" y="20" width="4" height="4" fill="#0e1f1a"/><circle cx="22" cy="35" r="2" fill="#d9b25e"/></svg><h3>Pay by UPI</h3><p>Paid books use a secure payment page: UPI, card or net banking. Free books need no payment.</p></div>
+    <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 5v22m-9-9 9 9 9-9" fill="none" stroke="#7fd1a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="32" width="32" height="6" rx="2" fill="#f3ead8"/></svg><h3>Read anywhere</h3><p>You get the PDF right away, by email and on screen. Read it on your phone, tablet or laptop.</p></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><a class="logo" href="#top">Granthalaya</a><p>New books added every week.</p><p class="note">All finance books are for education only, not investment advice.</p></div>
+  <div><p><b style="color:var(--ink)">Contact</b></p><p>Email: hello@granthalaya.in</p><p>Instagram: @granthalaya.books</p><p class="note">Sample contact details.</p></div>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ===== ADD YOUR BOOKS HERE =====
+   price: 0 = free.  link: free = PDF link (Google Drive etc.), paid = payment link (Instamojo / Topmate / Razorpay).
+   added: date you upload (YYYY-MM-DD). color: cover colour. */
+const BOOKS=[
+ {title:"Share Bazaar: Zero se Swing Trading",author:"Granthalaya Books",cat:"Finance",lang:"Hindi",pages:110,price:299,added:"2026-11-28",color:"#0f5c4d",desc:"Demat account kholne se lekar apna pehla swing trade plan karne tak, aasaan Hindi mein. Candlestick, support-resistance, stop-loss aur risk control, Indian market (NSE/BSE) ke examples ke saath.",link:"#"},
+ {title:"Stock Market for Beginners (English)",author:"Granthalaya Books",cat:"Finance",lang:"English",pages:110,price:299,added:"2026-11-28",color:"#6b4a1a",desc:"The English edition: from opening a demat account to planning your first swing trade, with risk control at every step.",link:"#"},
+ {title:"Share Market ke 50 Zaroori Shabd",author:"Granthalaya Books",cat:"Finance",lang:"Hindi",pages:12,price:0,added:"2026-11-25",color:"#8a1c2b",desc:"IPO, Nifty, P/E, stop-loss jaise 50 shabd, ek-ek line mein samjhaye gaye. Beginners ke liye free.",link:"#"},
+ {title:"Trading Journal: 30 Din",author:"Granthalaya Books",cat:"Finance",lang:"Hindi",pages:35,price:79,added:"2026-11-20",color:"#1d3b5c",desc:"Har trade likhne ke liye printable pages, weekly review aur galtiyon ki list.",link:"#"},
+ {title:"Swing Trading Checklist",author:"Granthalaya Books",cat:"Finance",lang:"English",pages:8,price:0,added:"2026-11-18",color:"#3d4a1f",desc:"A one-page checklist to run before every trade, plus a position size table.",link:"#"},
+ {title:"Dinosaur Activity Book",author:"Granthalaya Books",cat:"Kids",lang:"English",pages:50,price:149,added:"2026-10-20",color:"#c76b1e",desc:"Colouring, mazes, dot-to-dot and fun facts about dinosaurs, for ages 4 to 8.",link:"#"},
+ {title:"ABC Tracing Workbook",author:"Granthalaya Books",cat:"Kids",lang:"English",pages:60,price:99,added:"2026-10-18",color:"#2f5fa8",desc:"Trace every letter from A to Z, capital and small, with a picture for each.",link:"#"},
+ {title:"Dot Marker Book: Vehicles",author:"Granthalaya Books",cat:"Kids",lang:"English",pages:40,price:99,added:"2026-10-20",color:"#b8342d",desc:"Big dots to fill with dot markers: cars, trucks, trains and planes, for ages 2 to 4.",link:"#"},
+ {title:"Axomiya Golpo: Prothom Odhyay",author:"Granthalaya Books",cat:"Stories",lang:"Assamese",pages:24,price:0,added:"2026-11-15",color:"#5b2a6e",desc:"The first chapter of a new Assamese love story, free to read.",link:"#"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date();
+const isNew=b=>(today-new Date(b.added))/864e5<=30;
+const money=p=>p===0?"Free":"₹"+p;
+const shade=c=>`linear-gradient(155deg,${c},color-mix(in srgb,${c} 55%,#000))`;
+const book=(b,i)=>`<div class="book">
+ <div class="face back" style="background:${esc(b.color)}"></div>
+ <div class="face pages"></div>
+ <div class="face spine" style="background:${esc(b.color)}"><span>${esc(b.title)}</span></div>
+ <div class="face front" style="background:${shade(esc(b.color))}">
+  <span class="cat">${esc(b.cat)} · ${esc(b.lang)}</span><h4>${esc(b.title)}</h4>
+  ${isNew(b)?'<span class="new">New</span>':''}<span class="au">${esc(b.author)}</span>
+  <span class="tag ${b.price===0?'free':''}">${esc(money(b.price))}</span>
+ </div></div>`;
+
+/* counts */
+document.getElementById('nAll').textContent=BOOKS.length;
+document.getElementById('nFree').textContent=BOOKS.filter(b=>b.price===0).length;
+document.getElementById('nNew').textContent=BOOKS.filter(isNew).length;
+
+/* 3D ring */
+const ring=document.getElementById('ring'),stage=document.getElementById('stage'),tilt=document.getElementById('tilt');
+const feat=[...BOOKS].sort((a,b)=>b.added.localeCompare(a.added)).slice(0,10);
+const layout=()=>{
+  const W=stage.clientWidth,small=W<600,w=small?96:130,h=small?138:186;
+  const r=Math.max(feat.length*w/(2*Math.PI)*1.25,Math.min(W*.36,430));
+  ring.innerHTML=feat.map((b,i)=>`<div class="item" data-i="${BOOKS.indexOf(b)}" style="--w:${w}px;--h:${h}px;transform:rotateY(${i*360/feat.length}deg) translateZ(${r}px)">${book(b)}</div>`).join('');
+  ring.querySelectorAll('.book').forEach(el=>{el.style.setProperty('--w',w+'px');el.style.setProperty('--h',h+'px')});
+};
+const ro=new ResizeObserver(layout);ro.observe(stage);
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const y=(e.clientY-r.top)/r.height-.5;tilt.style.setProperty('--rx',(-8-y*14)+'deg')});
+stage.addEventListener('pointerleave',()=>tilt.style.setProperty('--rx','-8deg'));
+ring.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)open(+it.dataset.i)});
+
+/* shelves */
+const shelf=document.getElementById('shelf'),q=document.getElementById('q'),sort=document.getElementById('sort'),chips=document.getElementById('chips'),count=document.getElementById('count');
+const filters=["All","Free","Paid",...new Set(BOOKS.map(b=>b.cat)),...new Set(BOOKS.map(b=>b.lang))];
+let pick="All";
+chips.innerHTML=filters.map(f=>`<button class="chip" type="button" data-f="${esc(f)}" aria-pressed="${f==='All'}">${esc(f)}</button>`).join('');
+const render=()=>{
+  const t=q.value.trim().toLowerCase();
+  let list=BOOKS.map((b,i)=>({...b,i})).filter(b=>{
+    const okF=pick==="All"||(pick==="Free"&&b.price===0)||(pick==="Paid"&&b.price>0)||b.cat===pick||b.lang===pick;
+    const okQ=!t||(b.title+" "+b.author+" "+b.cat+" "+b.lang+" "+b.desc).toLowerCase().includes(t);
+    return okF&&okQ});
+  const s=sort.value;
+  list.sort((a,b)=>s==="low"?a.price-b.price:s==="high"?b.price-a.price:s==="az"?a.title.localeCompare(b.title):b.added.localeCompare(a.added));
+  count.textContent=list.length+(list.length===1?" book":" books")+(pick!=="All"?" · "+pick:"");
+  shelf.innerHTML=list.length?list.map(b=>`<div class="slot" tabindex="0" role="button" data-i="${b.i}" aria-label="${esc(b.title)}, ${esc(money(b.price))}">${book(b)}</div>`).join(''):'<p class="empty">No book matches. Try another word or filter.</p>';
+};
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pick=c.dataset.f;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
+q.addEventListener('input',render);sort.addEventListener('change',render);
+shelf.addEventListener('click',e=>{const s=e.target.closest('.slot');if(s)open(+s.dataset.i)});
+shelf.addEventListener('keydown',e=>{const s=e.target.closest('.slot');if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(+s.dataset.i)}});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{pick="Free";chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==="Free"));render()}));
+
+/* book modal */
+const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
+let last=null;
+function open(i){
+  const b=BOOKS[i];last=document.activeElement;
+  const ready=b.link&&b.link!=="#";
+  const label=b.price===0?"Download free":"Buy for ₹"+b.price;
+  sheet.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>
+   <div class="show">${book(b)}</div>
+   <div><h3 id="mTitle">${esc(b.title)}</h3><p class="sub" style="margin-top:6px">by ${esc(b.author)}</p>
+   <div class="meta"><span>${esc(b.cat)}</span><span>${esc(b.lang)}</span><span>${esc(b.pages)} pages</span><span>PDF</span>${isNew(b)?'<span>New</span>':''}</div>
+   <p>${esc(b.desc)}</p>
+   <div class="price">${esc(money(b.price))}</div>
+   <p style="margin:14px 0 6px"><a class="btn" ${ready?`href="${esc(b.link)}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>${esc(label)}</a></p>
+   ${ready?'':'<p class="note">Link coming soon.</p>'}
+   ${b.cat==="Finance"?'<p class="note">For education only. Not investment advice.</p>':''}</div>`;
+  modal.classList.add('on');sheet.querySelector('.x').focus();
+}
+const close=()=>{modal.classList.remove('on');last&&last.focus&&last.focus()};
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))close()});
+document.addEventListener('keydown',e=>{if(e.key==="Escape"&&modal.classList.contains('on'))close()});
+
+render();
+}
+</script>
+<script>
+/* ===== LIVE 3D LIBRARY BACKGROUND (Three.js) ===== */
+{
+try{
+if(window.THREE){
+const T=THREE,cv=document.getElementById('bg');
+const small=innerWidth<700,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new T.WebGLRenderer({canvas:cv,antialias:!small,alpha:false,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.25:1.5));
+R.setClearColor(0x0e1f1a);
+const S=new T.Scene();S.fog=new T.FogExp2(0x0e1f1a,small?.075:.062);
+const cam=new T.PerspectiveCamera(62,1,.1,80);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const SEG=24,ROWS=[.12,1.02,1.92,2.82,3.72],RH=.8,X=3.9;
+/* light */
+S.add(new T.HemisphereLight(0xffe2b0,0x1a0f08,.55));
+const lamp=new T.PointLight(0xffc477,1.6,16,1.6);S.add(lamp);
+const lamp2=new T.PointLight(0xffb060,1.1,14,1.6);S.add(lamp2);
+/* room */
+const wood=new T.MeshLambertMaterial({color:0x5a321c}),dark=new T.MeshLambertMaterial({color:0x24130a});
+const floor=new T.Mesh(new T.PlaneGeometry(10,SEG*3),new T.MeshLambertMaterial({color:0x1c120b}));floor.rotation.x=-Math.PI/2;floor.position.z=-SEG;S.add(floor);
+const rug=new T.Mesh(new T.PlaneGeometry(1.7,SEG*3),new T.MeshLambertMaterial({color:0x5c1a22}));rug.rotation.x=-Math.PI/2;rug.position.set(0,.005,-SEG);S.add(rug);
+const ceil=new T.Mesh(new T.PlaneGeometry(10,SEG*3),dark);ceil.rotation.x=Math.PI/2;ceil.position.set(0,4.9,-SEG);S.add(ceil);
+[-1,1].forEach(s=>{const b=new T.Mesh(new T.PlaneGeometry(SEG*3,5),dark);b.rotation.y=-s*Math.PI/2;b.position.set(s*(X+.55),2.45,-SEG);S.add(b)});
+/* shelves: planks + posts */
+const box=new T.BoxGeometry(1,1,1),planks=[],books=[];
+for(let k=0;k<2;k++)for(const s of[-1,1]){
+  for(const y of[...ROWS,4.62])planks.push([s*(X+.25),y-.03,-SEG*k-SEG/2,.62,.06,SEG]);
+  for(let z=0;z<SEG;z+=3)planks.push([s*(X+.25),2.4,-SEG*k-z,.66,4.8,.12]);
+}
+const P=new T.InstancedMesh(box,wood,planks.length),M=new T.Matrix4(),Q=new T.Quaternion(),V=new T.Vector3(),Sc=new T.Vector3();
+planks.forEach((p,i)=>{M.compose(V.set(p[0],p[1],p[2]),Q.identity(),Sc.set(p[3],p[4],p[5]));P.setMatrixAt(i,M)});S.add(P);
+/* books on shelves (one segment, copied twice so the walk loops) */
+const pal=[0x7a1d24,0x1f4d3d,0x23395b,0x8a5a1c,0x4a2a17,0x5b2a5e,0x2d5a4a,0x9c3b1f,0xb08a4a,0x30264a,0x6b6b2a,0xd8c9a8];
+const one=[];
+for(const s of[-1,1])ROWS.forEach(y=>{let z=-.08;while(z>-SEG+.1){
+  if(z%3>-.14&&z%3<-0)z-=.14;
+  if(rnd()<.04){z-=.25+rnd()*.3;continue}
+  const t=.06+rnd()*.09,h=RH*(.68+rnd()*.3),d=.42+rnd()*.08,lean=rnd()<.06?(rnd()-.5)*.5:0;
+  one.push({x:s*(X-.02+.25-d/2),y:y+h/2,z:z-t/2,t,h,d,lean,c:pal[Math.floor(rnd()*pal.length)],b:.55+rnd()*.5});z-=t+.004;}});
+const B=new T.InstancedMesh(box,new T.MeshLambertMaterial(),one.length*2),C=new T.Color();
+one.forEach((b,i)=>{for(let k=0;k<2;k++){
+  Q.setFromEuler(new T.Euler(b.lean,0,0));M.compose(V.set(b.x,b.y,b.z-SEG*k),Q,Sc.set(b.d,b.h,b.t));
+  B.setMatrixAt(i*2+k,M);C.setHex(b.c).multiplyScalar(b.b);B.setColorAt(i*2+k,C)}});
+S.add(B);
+/* hanging lamps */
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,220,150,1)');r.addColorStop(.3,'rgba(255,180,90,.45)');r.addColorStop(1,'rgba(255,160,60,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+const bulb=new T.MeshBasicMaterial({color:0xffd59a}),wire=new T.MeshBasicMaterial({color:0x111111});
+for(let z=-2;z>-SEG*2;z-=4){
+  const m=new T.Mesh(new T.SphereGeometry(.09,12,8),bulb);m.position.set(0,4.1,z);S.add(m);
+  const w=new T.Mesh(new T.CylinderGeometry(.006,.006,.8),wire);w.position.set(0,4.5,z);S.add(w);
+  const g=new T.Sprite(new T.SpriteMaterial({map:glowTex,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));g.scale.set(1.6,1.6,1);g.position.set(0,4.1,z);S.add(g);
+}
+/* flying open books */
+const paper=new T.MeshLambertMaterial({color:0xf1e6cc}),fly=[];
+for(let i=0;i<(small?7:12);i++){
+  const g=new T.Group(),cm=new T.MeshLambertMaterial({color:pal[i%pal.length]}),halves=[];
+  for(const s of[-1,1]){const h=new T.Group();const cov=new T.Mesh(box,cm);cov.scale.set(.42,.02,.58);cov.position.x=s*.21;const pg=new T.Mesh(box,paper);pg.scale.set(.39,.03,.54);pg.position.set(s*.2,.025,0);h.add(cov,pg);g.add(h);halves.push([h,s])}
+  g.userData={halves,ph:rnd()*6.28,sp:1.6+rnd()*1.4,ax:(rnd()-.5)*3.2,ay:1.4+rnd()*2.2,dz:-(rnd()*SEG)};
+  g.position.set(g.userData.ax,g.userData.ay,g.userData.dz);S.add(g);fly.push(g);
+}
+/* golden dust */
+const N=small?260:520,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(rnd()-.5)*7;pos[i*3+1]=rnd()*4.6;pos[i*3+2]=-rnd()*16}
+const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(pos,3));
+const dust=new T.Points(dg,new T.PointsMaterial({size:.06,map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0xffd28a}));S.add(dust);
+/* motion */
+let px=0,py=0,tx=0,ty=0,travel=0,lastT=performance.now(),run=true;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+const size=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<.8?72:62;cam.updateProjectionMatrix()};
+addEventListener('resize',size);size();
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){lastT=performance.now();loop()}});
+const frame=(t,dt)=>{
+  travel+=dt*.75;const cz=-(travel%SEG);
+  px+=(tx-px)*.04;py+=(ty-py)*.04;
+  cam.position.set(Math.sin(t*.00025)*.35+px*.9,1.75+Math.sin(t*.0004)*.08-py*.35,cz);
+  cam.lookAt(px*1.6,1.85-py*.6,cz-6);
+  lamp.position.set(0,3.4,cz-3.5);lamp2.position.set(0,3.4,cz-10);
+  fly.forEach(g=>{const u=g.userData,a=t*.001*u.sp+u.ph;
+    g.position.x=u.ax+Math.sin(a*.35)*.6;g.position.y=u.ay+Math.sin(a*.5)*.25;
+    g.rotation.set(-.35+Math.sin(a*.3)*.15,Math.sin(a*.2)*.8,Math.sin(a*.4)*.12);
+    const f=.35+.45*(.5+.5*Math.sin(a*2.2));u.halves.forEach(([h,s])=>h.rotation.z=s*f);
+    if(g.position.z>cz+1.5)g.position.z-=SEG+rnd()*4;if(g.position.z<cz-SEG-6)g.position.z+=SEG;});
+  dust.position.z=cz;const pa=dg.attributes.position.array;
+  for(let i=0;i<N;i++){pa[i*3+1]+=dt*.06*(1+(i%5)*.2);if(pa[i*3+1]>4.7)pa[i*3+1]=0;pa[i*3]+=Math.sin(t*.0005+i)*.0008}
+  dg.attributes.position.needsUpdate=true;
+  R.render(S,cam);
+};
+function loop(){if(!run)return;const t=performance.now(),dt=Math.min(.05,(t-lastT)/1000);lastT=t;frame(t,dt);requestAnimationFrame(loop)}
+if(still){frame(0,0)}else loop();
+}}catch(err){console.log('3D background off',err)}
+}
+</script>
+</body>
+</html>
